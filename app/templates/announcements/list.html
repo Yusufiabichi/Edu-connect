@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Announcements | EduConnect{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div><p class="text-uppercase text-primary fw-semibold small mb-1">Course Updates</p><h1 class="h2 mb-1">Announcements</h1><p class="text-secondary mb-0">Recent information from your courses.</p></div>
+    {% if current_user.role in ('admin', 'lecturer') %}<a class="btn btn-primary" href="{{ url_for('announcements.create_announcement') }}"><i class="bi bi-plus-lg me-1"></i>New Announcement</a>{% endif %}
+</div>
+{% if announcements %}
+    <div class="vstack gap-3">
+        {% for announcement in announcements %}
+            <article class="card border-0 shadow-sm"><div class="card-body p-4"><div class="d-flex flex-column flex-md-row justify-content-between gap-2"><div><span class="badge text-bg-light border text-dark mb-2">{{ announcement.course.code }}</span><h2 class="h5 mb-2">{{ announcement.title }}</h2><p class="text-secondary mb-2 announcement-content">{{ announcement.body }}</p><small class="text-secondary">Posted by {{ announcement.author.full_name }} · {{ announcement.created_at.strftime('%d %b %Y') }}</small></div>{% if announcement.author_id == current_user.id %}<div class="d-flex align-self-md-start gap-2"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('announcements.edit_announcement', announcement_id=announcement.id) }}">Edit</a><button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#deleteAnnouncement{{ announcement.id }}">Delete</button></div>{% endif %}</div></div></article>
+            {% if announcement.author_id == current_user.id %}<div class="modal fade" id="deleteAnnouncement{{ announcement.id }}" tabindex="-1" aria-labelledby="deleteAnnouncementLabel{{ announcement.id }}" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 shadow"><div class="modal-header"><h2 class="modal-title fs-5" id="deleteAnnouncementLabel{{ announcement.id }}">Delete announcement?</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div><form method="post" action="{{ url_for('announcements.delete_announcement', announcement_id=announcement.id) }}"><div class="modal-body"><p>This action cannot be undone.</p><div class="form-check"><input class="form-check-input" id="confirm{{ announcement.id }}" name="confirm" type="checkbox" value="yes" required><label class="form-check-label" for="confirm{{ announcement.id }}">I confirm that I want to delete this announcement.</label></div></div><div class="modal-footer"><button class="btn btn-light" type="button" data-bs-dismiss="modal">Cancel</button><button class="btn btn-danger" type="submit">Delete Announcement</button></div></form></div></div></div>{% endif %}
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card border-0 shadow-sm"><div class="card-body py-5 text-center text-secondary"><i class="bi bi-megaphone fs-2 d-block mb-2"></i><p class="mb-0">No announcements are available.</p></div></div>
+{% endif %}
+{% endblock %}

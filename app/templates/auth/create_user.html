@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Create User | EduConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-1">Create User</h1>
+                <p class="text-secondary mb-4">Add an account and assign its access role.</p>
+                <form method="post" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label" for="full_name">Full name</label>
+                        <input class="form-control" id="full_name" name="full_name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="email">Email</label>
+                        <input class="form-control" id="email" name="email" type="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="password">Temporary password</label>
+                        <input class="form-control" id="password" name="password" type="password" minlength="8" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="role">Role</label>
+                        <select class="form-select" id="role" name="role" required>
+                            {% for role in roles %}
+                                <option value="{{ role }}">{{ role|title }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Create user</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

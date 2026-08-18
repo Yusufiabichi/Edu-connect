@@ -1,0 +1,1 @@
+"""Administrator routes for EduConnect."""

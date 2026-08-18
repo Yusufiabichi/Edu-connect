@@ -1,0 +1,34 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+    <div class="container-fluid page-container">
+        {% if current_user.is_authenticated %}
+            <button class="btn btn-primary-subtle text-primary d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar" aria-label="Open navigation">
+                <i class="bi bi-list"></i>
+            </button>
+        {% endif %}
+        <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="{{ url_for('auth.index') }}">
+            <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+            EduConnect
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNavbar" aria-controls="topNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="topNavbar">
+            <div class="ms-auto d-flex align-items-lg-center gap-2 pt-3 pt-lg-0">
+                {% if current_user.is_authenticated %}
+                    <span class="navbar-text text-white-50 small me-lg-2">
+                        {{ current_user.full_name }} · {{ current_user.role|title }}
+                    </span>
+                    <form method="post" action="{{ url_for('auth.logout') }}">
+                        <button class="btn btn-outline-light btn-sm" type="submit">
+                            <i class="bi bi-box-arrow-right me-1"></i>Log out
+                        </button>
+                    </form>
+                {% else %}
+                    <a class="btn btn-outline-light btn-sm" href="{{ url_for('auth.login') }}">Log in</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

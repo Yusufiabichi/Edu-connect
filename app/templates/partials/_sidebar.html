@@ -1,0 +1,65 @@
+<nav class="sidebar-nav p-3" aria-label="Primary navigation">
+    <p class="sidebar-label mb-2">Navigation</p>
+    <a class="sidebar-link {% if request.endpoint == 'auth.account' %}active{% endif %}" href="{{ url_for('auth.account') }}">
+        <i class="bi bi-person-circle"></i><span>My Account</span>
+    </a>
+
+    {% if current_user.role == 'student' %}
+        <a class="sidebar-link {% if request.endpoint == 'student.dashboard' %}active{% endif %}" href="{{ url_for('student.dashboard') }}">
+            <i class="bi bi-mortarboard"></i><span>Dashboard</span>
+        </a>
+        <a class="sidebar-link {% if request.endpoint in ('courses.list_courses', 'courses.course_detail') %}active{% endif %}" href="{{ url_for('courses.list_courses') }}">
+            <i class="bi bi-book"></i><span>Courses</span>
+        </a>
+        <a class="sidebar-link {% if request.blueprint == 'announcements' %}active{% endif %}" href="{{ url_for('announcements.list_announcements') }}">
+            <i class="bi bi-megaphone"></i><span>Announcements</span>
+        </a>
+        <a class="sidebar-link {% if request.blueprint == 'assignments' %}active{% endif %}" href="{{ url_for('assignments.list_assignments') }}">
+            <i class="bi bi-journal-text"></i><span>Assignments</span>
+        </a>
+        <a class="sidebar-link {% if request.blueprint == 'discussions' %}active{% endif %}" href="{{ url_for('discussions.list_discussions') }}">
+            <i class="bi bi-chat-square-text"></i><span>Discussions</span>
+        </a>
+        <a class="sidebar-link {% if request.blueprint == 'messages' %}active{% endif %}" href="{{ url_for('messages.inbox') }}">
+            <i class="bi bi-envelope"></i><span>Messages</span>
+        </a>
+    {% elif current_user.role == 'lecturer' %}
+        <a class="sidebar-link {% if request.endpoint == 'lecturer.dashboard' %}active{% endif %}" href="{{ url_for('lecturer.dashboard') }}">
+            <i class="bi bi-easel"></i><span>Dashboard</span>
+        </a>
+        <a class="sidebar-link {% if request.endpoint in ('lecturer.courses', 'lecturer.course_detail') %}active{% endif %}" href="{{ url_for('lecturer.courses') }}">
+            <i class="bi bi-book"></i><span>My Courses</span>
+        </a>
+        <a class="sidebar-link {% if request.endpoint == 'lecturer.assignments' %}active{% endif %}" href="{{ url_for('lecturer.assignments') }}">
+            <i class="bi bi-journal-check"></i><span>Assignments</span>
+        </a>
+        <a class="sidebar-link {% if request.blueprint == 'announcements' %}active{% endif %}" href="{{ url_for('announcements.list_announcements') }}">
+            <i class="bi bi-megaphone"></i><span>Announcements</span>
+        </a>
+        <a class="sidebar-link {% if request.blueprint == 'discussions' %}active{% endif %}" href="{{ url_for('discussions.list_discussions') }}">
+            <i class="bi bi-chat-square-text"></i><span>Discussions</span>
+        </a>
+        <a class="sidebar-link {% if request.blueprint == 'messages' %}active{% endif %}" href="{{ url_for('messages.inbox') }}">
+            <i class="bi bi-envelope"></i><span>Messages</span>
+        </a>
+    {% elif current_user.role == 'admin' %}
+        <a class="sidebar-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}" href="{{ url_for('admin.dashboard') }}">
+            <i class="bi bi-shield-check"></i><span>Dashboard</span>
+        </a>
+        <a class="sidebar-link {% if request.endpoint in ('admin.users', 'admin.create_user', 'admin.edit_user') %}active{% endif %}" href="{{ url_for('admin.users') }}">
+            <i class="bi bi-people"></i><span>Users</span>
+        </a>
+        <a class="sidebar-link {% if request.endpoint in ('courses.manage_courses', 'courses.create_course', 'courses.edit_course') %}active{% endif %}" href="{{ url_for('courses.manage_courses') }}">
+            <i class="bi bi-book"></i><span>Courses</span>
+        </a>
+        <a class="sidebar-link {% if request.blueprint == 'announcements' %}active{% endif %}" href="{{ url_for('announcements.list_announcements') }}">
+            <i class="bi bi-megaphone"></i><span>Announcements</span>
+        </a>
+        <a class="sidebar-link {% if request.blueprint == 'discussions' %}active{% endif %}" href="{{ url_for('discussions.list_discussions') }}">
+            <i class="bi bi-chat-square-text"></i><span>Discussions</span>
+        </a>
+        <a class="sidebar-link {% if request.blueprint == 'messages' %}active{% endif %}" href="{{ url_for('messages.inbox') }}">
+            <i class="bi bi-envelope"></i><span>Messages</span>
+        </a>
+    {% endif %}
+</nav>

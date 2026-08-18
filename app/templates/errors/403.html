@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied | EduConnect{% endblock %}
+
+{% block content %}
+<div class="error-page text-center mx-auto">
+    <div class="error-icon text-warning"><i class="bi bi-shield-lock-fill"></i></div>
+    <p class="text-uppercase text-secondary fw-semibold small mb-2">Error 403</p>
+    <h1 class="display-6 fw-semibold">Access denied</h1>
+    <p class="lead text-secondary mb-4">You do not have permission to view this page.</p>
+    <a class="btn btn-primary" href="{{ url_for('auth.index') }}">Return to EduConnect</a>
+</div>
+{% endblock %}

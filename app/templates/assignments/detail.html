@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+
+{% block title %}{{ assignment.title }} | EduConnect{% endblock %}
+
+{% block content %}
+<a class="small text-decoration-none" href="{{ url_for('assignments.list_assignments') }}"><i class="bi bi-arrow-left"></i> Assignments</a><article class="card border-0 shadow-sm mt-3"><div class="card-body p-4"><span class="badge text-bg-primary mb-3">{{ assignment.course.code }}</span><h1 class="h2">{{ assignment.title }}</h1><p class="text-secondary">Deadline: {{ assignment.due_date.strftime('%d %b %Y, %H:%M') }}</p><hr><div class="announcement-content mb-4">{{ assignment.instructions }}</div>{% if assignment.question_file %}<a class="btn btn-outline-primary" href="{{ url_for('assignments.download_question_file', assignment_id=assignment.id) }}"><i class="bi bi-download me-1"></i>Download Question File</a>{% endif %}</div></article>{% if current_user.role == 'student' and submission %}<section class="card border-0 shadow-sm mt-3"><div class="card-body p-4"><h2 class="h5">Your Grade</h2>{% if submission.score is not none %}<p class="display-6 fw-semibold mb-2">{{ "%.1f"|format(submission.score) }}</p><p class="mb-0 text-secondary">{{ submission.feedback or 'No feedback was provided.' }}</p>{% else %}<p class="mb-0 text-secondary">Your submission has not been graded yet.</p>{% endif %}</div></section>{% endif %}
+{% endblock %}

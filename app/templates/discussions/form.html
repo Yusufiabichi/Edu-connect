@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+
+{% block title %}Start Discussion | EduConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8"><a class="small text-decoration-none" href="{{ url_for('discussions.list_discussions') }}"><i class="bi bi-arrow-left"></i> Discussions</a><div class="card border-0 shadow-sm mt-3"><div class="card-body p-4"><h1 class="h3 mb-1">Start Discussion</h1><p class="text-secondary mb-4">Create a discussion for one of your courses.</p><form method="post" novalidate><div class="mb-3"><label class="form-label" for="course_id">Course</label><select class="form-select" id="course_id" name="course_id" required><option value="">Select a course</option>{% for course in courses %}<option value="{{ course.id }}">{{ course.code }} — {{ course.name }}</option>{% endfor %}</select></div><div class="mb-3"><label class="form-label" for="title">Title</label><input class="form-control" id="title" name="title" required></div><div class="mb-4"><label class="form-label" for="content">Content</label><textarea class="form-control" id="content" name="content" rows="6" required></textarea></div><button class="btn btn-primary" type="submit">Create Discussion</button></form></div></div></div></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Edit Course' if course else 'Create Course' }} | EduConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7"><a class="small text-decoration-none" href="{{ url_for('courses.manage_courses') }}"><i class="bi bi-arrow-left"></i> Courses</a><div class="card border-0 shadow-sm mt-3"><div class="card-body p-4"><h1 class="h3 mb-1">{{ 'Edit Course' if course else 'Create Course' }}</h1><p class="text-secondary mb-4">Assign one lecturer to each course.</p><form method="post" novalidate><div class="mb-3"><label class="form-label" for="name">Course name</label><input class="form-control" id="name" name="name" value="{{ course.name if course else '' }}" required></div><div class="mb-3"><label class="form-label" for="code">Course code</label><input class="form-control" id="code" name="code" value="{{ course.code if course else '' }}" required></div><div class="mb-4"><label class="form-label" for="lecturer_id">Lecturer</label><select class="form-select" id="lecturer_id" name="lecturer_id" required><option value="">Select a lecturer</option>{% for lecturer in lecturers %}<option value="{{ lecturer.id }}" {% if course and course.lecturer_id == lecturer.id %}selected{% endif %}>{{ lecturer.full_name }}</option>{% endfor %}</select></div><button class="btn btn-primary" type="submit">{{ 'Save Changes' if course else 'Create Course' }}</button></form></div></div></div></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+
+{% block title %}Grade Submission | EduConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8"><a class="small text-decoration-none" href="{{ url_for('lecturer.assignment_submissions', assignment_id=submission.assignment_id) }}"><i class="bi bi-arrow-left"></i> Submissions</a><div class="card border-0 shadow-sm mt-3"><div class="card-body p-4"><h1 class="h3 mb-1">Grade {{ submission.student.full_name }}</h1><p class="text-secondary mb-4">{{ submission.assignment.title }}</p><div class="border rounded p-3 bg-light mb-4">{{ submission.content }}</div><form method="post" novalidate><div class="mb-3"><label class="form-label" for="score">Score</label><input class="form-control" id="score" name="score" type="number" min="0" max="100" step="0.01" value="{{ submission.score if submission.score is not none else '' }}" required></div><div class="mb-4"><label class="form-label" for="feedback">Feedback</label><textarea class="form-control" id="feedback" name="feedback" rows="5">{{ submission.feedback or '' }}</textarea></div><button class="btn btn-primary" type="submit">Save Grade</button></form></div></div></div></div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Submissions | EduConnect{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+    <div>
+        <a class="small text-decoration-none" href="{{ url_for('lecturer.assignments') }}"><i class="bi bi-arrow-left"></i> Assignments</a>
+        <h1 class="h2 mt-2 mb-1">{{ assignment.title }}</h1>
+        <p class="text-secondary mb-0">Review and grade student submissions.</p>
+    </div>
+</div>
+
+{% if submissions %}
+<div class="card border-0 shadow-sm table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light"><tr><th class="ps-4">Student</th><th>Submitted</th><th>File</th><th>Score</th><th class="text-end pe-4">Action</th></tr></thead>
+        <tbody>{% for submission in submissions %}<tr><td class="ps-4">{{ submission.student.full_name }}</td><td>{{ submission.submitted_at.strftime('%d %b %Y, %H:%M') }}</td><td>{% if submission.submitted_file %}<a href="{{ url_for('lecturer.download_submission_file', submission_id=submission.id) }}">Download</a>{% else %}<span class="text-secondary">No file</span>{% endif %}</td><td>{% if submission.score is not none %}{{ "%.1f"|format(submission.score) }}{% else %}<span class="text-secondary">Not graded</span>{% endif %}</td><td class="text-end pe-4"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('lecturer.grade_submission', submission_id=submission.id) }}">Grade</a></td></tr>{% endfor %}</tbody>
+    </table>
+</div>
+{% else %}<div class="card border-0 shadow-sm"><div class="card-body py-5 text-center text-secondary"><p class="mb-0">No submissions have been received yet.</p></div></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,1 @@
+"""Announcement routes for EduConnect."""

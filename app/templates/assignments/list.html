@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block title %}Assignments | EduConnect{% endblock %}
+
+{% block content %}
+<div class="mb-4"><p class="text-uppercase text-primary fw-semibold small mb-1">Course Work</p><h1 class="h2 mb-1">Assignments</h1><p class="text-secondary mb-0">Assignments available in your enrolled courses.</p></div>
+{% if assignments %}<div class="vstack gap-3">{% for assignment in assignments %}<article class="card border-0 shadow-sm"><div class="card-body p-4"><div class="d-flex flex-column flex-md-row justify-content-between gap-2"><div><span class="badge text-bg-primary mb-2">{{ assignment.course.code }}</span><h2 class="h5 mb-2">{{ assignment.title }}</h2><p class="text-secondary mb-2">Deadline: {{ assignment.due_date.strftime('%d %b %Y, %H:%M') }}</p><a class="btn btn-outline-primary btn-sm" href="{{ url_for('assignments.assignment_detail', assignment_id=assignment.id) }}">View Assignment</a></div></div></div></article>{% endfor %}</div>{% else %}<div class="card border-0 shadow-sm"><div class="card-body py-5 text-center text-secondary"><i class="bi bi-journal-text fs-2 d-block mb-2"></i><p class="mb-0">No assignments are available for your courses.</p></div></div>{% endif %}
+{% endblock %}

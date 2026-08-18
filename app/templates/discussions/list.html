@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Discussions | EduConnect{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div><p class="text-uppercase text-primary fw-semibold small mb-1">Course Forum</p><h1 class="h2 mb-1">Discussions</h1><p class="text-secondary mb-0">Ask questions and share ideas with your course.</p></div>
+    <a class="btn btn-primary" href="{{ url_for('discussions.create_discussion') }}"><i class="bi bi-plus-lg me-1"></i>Start Discussion</a>
+</div>
+{% if discussions %}<div class="vstack gap-3">{% for discussion in discussions %}<article class="card border-0 shadow-sm"><div class="card-body p-4"><span class="badge text-bg-light border text-dark mb-2">{{ discussion.course.code }}</span><h2 class="h5 mb-2"><a class="text-decoration-none" href="{{ url_for('discussions.discussion_detail', discussion_id=discussion.id) }}">{{ discussion.title }}</a></h2><p class="text-secondary mb-2 announcement-content">{{ discussion.body }}</p><small class="text-secondary">Started by {{ discussion.author.full_name }} · {{ discussion.created_at.strftime('%d %b %Y, %H:%M') }}</small></div></article>{% endfor %}</div>{% else %}<div class="card border-0 shadow-sm"><div class="card-body py-5 text-center text-secondary"><i class="bi bi-chat-square-text fs-2 d-block mb-2"></i><p class="mb-0">No discussions are available yet.</p></div></div>{% endif %}
+{% endblock %}

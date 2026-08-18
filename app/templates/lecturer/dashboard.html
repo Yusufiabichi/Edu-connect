@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Lecturer Dashboard | EduConnect{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <p class="text-uppercase text-primary fw-semibold small mb-1">Lecturer Dashboard</p>
+        <h1 class="h2 mb-1">Welcome, {{ current_user.full_name }}</h1>
+        <p class="text-secondary mb-0">An overview of your courses, assignments, and submissions.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary" href="{{ url_for('lecturer.courses') }}">My Courses</a>
+        <a class="btn btn-primary" href="{{ url_for('lecturer.assignments') }}">View Assignments</a>
+    </div>
+</div>
+
+<section class="row g-3 mb-4" aria-label="Lecturer summary">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm stat-card">
+            <div class="card-body">
+                <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-book"></i></div>
+                <p class="text-secondary small mb-1">My Courses</p>
+                <p class="display-6 fw-semibold mb-0">{{ course_count }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm stat-card">
+            <div class="card-body">
+                <div class="stat-icon bg-info-subtle text-info-emphasis"><i class="bi bi-journal-text"></i></div>
+                <p class="text-secondary small mb-1">Assignments</p>
+                <p class="display-6 fw-semibold mb-0">{{ assignment_count }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm stat-card">
+            <div class="card-body">
+                <div class="stat-icon bg-warning-subtle text-warning-emphasis"><i class="bi bi-hourglass-split"></i></div>
+                <p class="text-secondary small mb-1">Pending Submissions</p>
+                <p class="display-6 fw-semibold mb-0">{{ pending_submission_count }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card border-0 shadow-sm">
+    <div class="card-header bg-white border-bottom-0 d-flex align-items-center gap-2 pt-4 px-4">
+        <i class="bi bi-megaphone text-primary"></i>
+        <h2 class="h5 mb-0">Recent Announcements</h2>
+    </div>
+    {% if announcements %}
+        <div class="list-group list-group-flush">
+            {% for announcement in announcements %}
+                <article class="list-group-item px-4 py-3">
+                    <div class="d-flex flex-column flex-md-row justify-content-between gap-1">
+                        <div>
+                            <h3 class="h6 mb-1">{{ announcement.title }}</h3>
+                            <p class="mb-1 text-secondary">{{ announcement.body }}</p>
+                            <small class="text-secondary">{{ announcement.course.code }}</small>
+                        </div>
+                        <small class="text-secondary flex-shrink-0">{{ announcement.created_at.strftime('%d %b %Y') }}</small>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card-body py-5 text-center text-secondary">
+            <i class="bi bi-megaphone fs-2 d-block mb-2"></i>
+            <p class="mb-0">No announcements have been posted for your courses.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

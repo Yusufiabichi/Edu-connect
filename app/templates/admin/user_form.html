@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Edit User' if user else 'Create User' }} | EduConnect{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <a class="small text-decoration-none" href="{{ url_for('admin.users') }}"><i class="bi bi-arrow-left"></i> Users</a>
+        <div class="card border-0 shadow-sm mt-3">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-1">{{ 'Edit User' if user else 'Create User' }}</h1>
+                <p class="text-secondary mb-4">{{ 'Update account information and role.' if user else 'Add a new EduConnect account.' }}</p>
+                <form method="post" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label" for="full_name">Full name</label>
+                        <input class="form-control" id="full_name" name="full_name" value="{{ user.full_name if user else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="email">Email</label>
+                        <input class="form-control" id="email" name="email" type="email" value="{{ user.email if user else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="password">{{ 'New password (optional)' if user else 'Password' }}</label>
+                        <input class="form-control" id="password" name="password" type="password" {% if not user %}minlength="8" required{% endif %}>
+                        {% if user %}<div class="form-text">Leave blank to keep the current password.</div>{% endif %}
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label" for="role">Role</label>
+                        <select class="form-select" id="role" name="role" required>
+                            {% for role in roles %}
+                                <option value="{{ role }}" {% if user and user.role == role %}selected{% endif %}>{{ role|title }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" type="submit">{{ 'Save Changes' if user else 'Create User' }}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Courses | EduConnect{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <p class="text-uppercase text-primary fw-semibold small mb-1">Course Catalogue</p>
+    <h1 class="h2 mb-1">Available Courses</h1>
+    <p class="text-secondary mb-0">Courses currently available in the department.</p>
+</div>
+{% if courses %}
+    <div class="row g-3">
+        {% for course in courses %}
+            <div class="col-md-6 col-xl-4"><article class="card h-100 border-0 shadow-sm"><div class="card-body"><span class="badge text-bg-primary mb-3">{{ course.code }}</span><h2 class="h5">{{ course.name }}</h2><p class="text-secondary small">Lecturer: {{ course.lecturer.full_name }}</p><a class="btn btn-outline-primary btn-sm" href="{{ url_for('courses.course_detail', course_id=course.id) }}">View Course</a></div></article></div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card border-0 shadow-sm"><div class="card-body py-5 text-center text-secondary"><i class="bi bi-book fs-2 d-block mb-2"></i><p class="mb-0">No courses are available yet.</p></div></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | EduConnect{% endblock %}
+
+{% block content %}
+<div class="error-page text-center mx-auto">
+    <div class="error-icon text-primary"><i class="bi bi-compass"></i></div>
+    <p class="text-uppercase text-secondary fw-semibold small mb-2">Error 404</p>
+    <h1 class="display-6 fw-semibold">Page not found</h1>
+    <p class="lead text-secondary mb-4">The page you requested is not available.</p>
+    <a class="btn btn-primary" href="{{ url_for('auth.index') }}">Return to EduConnect</a>
+</div>
+{% endblock %}
