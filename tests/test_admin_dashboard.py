@@ -24,15 +24,7 @@ class AdminDashboardTests(unittest.TestCase):
             course = Course(code="CSC601", name="Project Management", lecturer_id=lecturer.id)
             db.session.add(course)
             db.session.flush()
-            db.session.add(
-                Assignment(
-                    title="Project Proposal",
-                    instructions="Submit a proposal.",
-                    due_date=datetime.utcnow() + timedelta(days=7),
-                    course_id=course.id,
-                    created_by_id=lecturer.id,
-                )
-            )
+            db.session.add( Assignment( title="Project Proposal", instructions="Submit a proposal.", due_date=datetime.utcnow() + timedelta(days=7), course_id=course.id, created_by_id=lecturer.id ) )
             db.session.commit()
 
     def tearDown(self):
@@ -67,12 +59,7 @@ class AdminDashboardTests(unittest.TestCase):
 
         create_response = self.client.post(
             "/admin/users/new",
-            data={
-                "full_name": "New User",
-                "email": "new@example.com",
-                "password": "NewPassword123!",
-                "role": "student",
-            },
+            data={ "full_name": "New User", "email": "new@example.com", "password": "NewPassword123!", "role": "student" },
         )
         self.assertEqual(create_response.status_code, 302)
 
